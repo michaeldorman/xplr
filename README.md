@@ -111,7 +111,7 @@ view(pols)
     /home/michael/venv/m/lib/python3.14/site-packages/pyogrio/geopandas.py:948: UserWarning: 'crs' was not provided.  The output dataset will not have projection information defined and may not be usable in other systems.
       write(
 
-    '/tmp/tmpt02mwagy.gpkg'
+    '/tmp/tmpgmhex8en.gpkg'
 
 The layer is exported to a temporary file, which is then opened in the
 default program (e.g., QGIS):
@@ -134,7 +134,7 @@ from xplr import view
 ```
 
 For the script to be automatically executed on `python` startup, add
-this in your `.bashrc`:
+this setting in your `~/.bashrc`:
 
 ``` python
 export PYTHONSTARTUP=~/.python_startup.py

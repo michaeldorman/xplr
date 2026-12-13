@@ -3,7 +3,7 @@ def plot(x, *args, **kwargs):
     Plots an object.
 
     Args:
-        x: The object to plot.
+        x: The object to plot
         *args: Positional arguments passed to plotting function
         **kwargs: Keyword arguments passed to plotting function
  
@@ -19,19 +19,19 @@ def plot(x, *args, **kwargs):
     import rasterio.plot
     # GeoDataFrame
     if isinstance(x, gpd.GeoDataFrame):
-        x.plot(legend=True, *args, **kwargs)
+        x.plot(legend=True, edgecolor='red', color='pink', *args, **kwargs)
         return
     # GeoSeries
     if isinstance(x, gpd.GeoSeries):
-        x.plot(*args, **kwargs)
+        x.plot(edgecolor='red', color='pink', *args, **kwargs)
         return
     # shapely
     if isinstance(x, shapely.geometry.base.BaseGeometry):
-        gpd.GeoSeries(x).plot(*args, **kwargs)
+        gpd.GeoSeries(x).plot(edgecolor='red', color='pink', *args, **kwargs)
         return
     # DataFrame
     if isinstance(x, pd.DataFrame):
-        x.plot(*args, **kwargs)
+        x.plot(edgecolor='red', color='pink', *args, **kwargs)
         return
     # Series
     if isinstance(x, pd.Series):
