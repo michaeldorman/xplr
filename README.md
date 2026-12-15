@@ -6,11 +6,23 @@
 ## Overview
 
 The `xplr` package is aimed at quick visualization of Python objects in
-exploratory data analysis. It has two functions:
+exploratory data analysis. It has several main functions:
 
 - `plot`—Create basic sensible plot of object
 - `view`—Export object to temporary file and open in default external
   program
+- `mapview`—Display vector layer in an interactive map in a web browser
+- `write`—Write object to plain text file
+
+as well as helper function:
+
+- `click`—Open a file using the operating system’s default application
+
+> The functionality of `plot` and `view` is inspired by the base
+> [R](https://www.r-project.org/) functions `plot` and `View`,
+> respectively.
+
+## The `plot` function
 
 The `plot` function has the following modes:
 
@@ -22,6 +34,8 @@ The `plot` function has the following modes:
 |     Matrix      | `ndarray` (2-dimensional) |   Image   | `plt.imshow` |
 | Geometry column |        `GeoSeries`        |    Map    |   `.plot`    |
 |  Vector layer   |      `GeoDataFrame`       |    Map    |   `.plot`    |
+
+## The `view` function
 
 The `view` function has the following modes:
 
@@ -36,10 +50,6 @@ The `view` function has the following modes:
   QGIS)
 - `Series`, `DataFrame`—Exported to `'.xlsx'` and opened (e.g., in
   LibreOffice)
-
-> The functionality of `plot` and `view` is inspired by the base
-> [R](https://www.r-project.org/) functions `plot` and `View`,
-> respectively.
 
 ## Examples
 
@@ -86,22 +96,6 @@ Figure 1
 
 </div>
 
-Additional arguments to the plotting method can be passed as follows:
-
-``` python
-plot(pols, column='value', edgecolor='black')
-```
-
-<div id="fig-plot-pols-symbology">
-
-<img
-src="https://raw.githubusercontent.com/michaeldorman/xplr/master/README_files/figure-commonmark/fig-plot-pols-symbology-output-1.png"
-id="fig-plot-pols-symbology" />
-
-Figure 2
-
-</div>
-
 `view` can be used to open the layer in an external program:
 
 ``` python
@@ -111,7 +105,7 @@ view(pols)
     /home/michael/venv/m/lib/python3.14/site-packages/pyogrio/geopandas.py:948: UserWarning: 'crs' was not provided.  The output dataset will not have projection information defined and may not be usable in other systems.
       write(
 
-    '/tmp/tmpgmhex8en.gpkg'
+    '/tmp/tmpsmdky14h.gpkg'
 
 The layer is exported to a temporary file, which is then opened in the
 default program (e.g., QGIS):

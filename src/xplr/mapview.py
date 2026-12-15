@@ -1,11 +1,11 @@
 def mapview(x, *args, **kwargs):
     """
-    Displays layer in an interactive map in a web browser.
+    Displays vector layer in an interactive map in a web browser.
 
     Args:
         x: The object to plot.
-        *args: Positional arguments passed to plotting function
-        **kwargs: Keyword arguments passed to plotting function
+        *args: Positional arguments passed to plotting function.
+        **kwargs: Keyword arguments passed to plotting function.
  
     Returns:
         None

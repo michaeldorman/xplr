@@ -25,8 +25,8 @@ def plot(x, edgecolor='red', color='#FFC0CB80', cmap='Spectral', layer=0, **kwar
     if isinstance(x, gpd.GeoDataFrame):
         if 'column' not in kwargs:
             cols = [i for i in x.columns if i != 'geometry']
-            column = cols[0]
-        x.plot(column=column, cmap=cmap, legend=True, **kwargs)
+            kwargs['column'] = cols[0]
+        x.plot(cmap=cmap, legend=True, **kwargs)
         return
     # GeoSeries
     if isinstance(x, gpd.GeoSeries):
