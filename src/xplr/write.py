@@ -9,9 +9,12 @@ def write(x, filename='tmp.txt'):
     Returns:
         None
     """
-    # Concatenate list
+    # Concatenate and convert to string
     if isinstance(x, list) or isinstance(x, tuple):
+        x = [str(i) for i in x]
         x = '\n'.join(x)
+    else:
+        x = str(x)
     # Write
     f = open(filename, 'w')
     f.write(x)
